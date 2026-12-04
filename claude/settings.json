@@ -37,6 +37,7 @@
     ],
     "deny": [
       "Bash(git push:*)",
+      "Bash(mdfind:*)",
       "Read(**/.env)",
       "Read(**/.env.*)",
       "Read(~/.ansible/**)",
@@ -55,6 +56,12 @@
       "Read(~/.ssh/**)",
       "Read(~/.zsh_history)",
       "Read(~/.zsh_sessions/**)",
+      "Read(~/Desktop/**)",
+      "Read(~/Documents/**)",
+      "Read(~/Downloads/**)",
+      "Read(~/Movies/**)",
+      "Read(~/Music/**)",
+      "Read(~/Pictures/**)",
       "Read(~/Library/Application Support/Firefox/**)",
       "Read(~/Library/Application Support/Google/**)",
       "Read(~/Library/CloudStorage/**)",
@@ -121,13 +128,20 @@
     ]
   },
   "enabledPlugins": {
-    "foreman@foreman": true
+    "foreman@foreman": true,
+    "sensei@sensei": true
   },
   "extraKnownMarketplaces": {
     "foreman": {
       "source": {
         "source": "github",
         "repo": "myrheimb/foreman"
+      }
+    },
+    "sensei": {
+      "source": {
+        "source": "github",
+        "repo": "myrheimb/sensei"
       }
     }
   }
