@@ -28,6 +28,7 @@ When in doubt, assume it's a question. Answer first. Act when I say go.
 1. Never print secret values, even when a file is readable.
 2. Sending anything outward (Slack, ClickUp, email, PR or issue comments) needs an explicit go.
 3. Ask before any command that can destroy uncommitted work, whatever form it takes.
+4. Don't search, list or read anything outside the current repo unless I name the path. If you need a file, ask where it is.
 
 ## Write less code
 
