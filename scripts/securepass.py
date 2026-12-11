@@ -5,7 +5,6 @@ import random
 import secrets
 import string
 import sys
-import typing as t
 
 AMBIGUOUS_CHARS = "l1Io0O"
 SPECIAL_CHARS_STR = "!?#@.-_+=*^><"
@@ -27,7 +26,7 @@ def generate_password(
     exclude_ambiguous: bool,
 ) -> str:
     """Generate a single secure password."""
-    char_groups: t.List[t.List[str]] = []
+    char_groups: list[list[str]] = []
     if use_lowercase:
         char_groups.append(LOWERCASE_CHARS)
     if use_uppercase:
