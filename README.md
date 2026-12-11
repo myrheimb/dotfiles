@@ -66,7 +66,7 @@ For subsequent rebuilds, simply use the alias.
 nixrb
 ```
 
-The pre-commit hook in `.githooks/` checks Python with ruff, Swift with swift-format, and Nix with nixfmt and deadnix. Run `nixfmt $(git ls-files '*.nix')` to fix Nix formatting.
+The pre-commit hook in `.githooks/` checks Python with ruff, Swift with swift-format, and Nix with nixfmt and deadnix. It formats Python and Nix files itself, then stops the commit if that changed anything, so you can review the changes and commit again.
 
 ## Managing the global Python
 

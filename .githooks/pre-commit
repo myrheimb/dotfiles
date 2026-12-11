@@ -5,9 +5,16 @@ set -e
 uv lock --check --offline --quiet --directory nix-configs/python-env
 
 ruff check --quiet --config zed/ruff.toml .
-ruff format --check --quiet --config zed/ruff.toml .
 
-nixfmt --check $(git ls-files '*.nix')
+# Compare against the diff before formatting, so edits already left unstaged don't fail the commit.
+unformatted_diff=$(git diff)
+ruff format --quiet --config zed/ruff.toml .
+nixfmt $(git ls-files '*.nix')
+if [ "$unformatted_diff" != "$(git diff)" ]; then
+  echo "Formatted files, review the changes and commit again." >&2
+  exit 1
+fi
+
 # Flake outputs and modules receive arguments they don't use, so only flag unused bindings.
 deadnix --fail --no-lambda-pattern-names .
 
