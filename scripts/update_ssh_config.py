@@ -1,8 +1,8 @@
 """Create/update the local SSH config file with server info fetched from Bitwarden."""
 
+from datetime import UTC
 from datetime import datetime
 from datetime import timedelta
-from datetime import timezone
 from os import environ
 from pathlib import Path
 from subprocess import PIPE
@@ -90,15 +90,12 @@ def unlock_vault() -> None:
     environ["BW_SESSION"] = result.stdout.strip()
 
 
-def is_login_expired(last_sync: t.Optional[str]) -> bool:
+def is_login_expired(last_sync: str | None) -> bool:
     """Guess from the last sync whether Bitwarden has dropped the CLI login."""
     if last_sync is None:
         return False
 
-    return (
-        datetime.now(timezone.utc) - datetime.fromisoformat(last_sync)
-        > BW_LOGIN_LIFETIME
-    )
+    return datetime.now(UTC) - datetime.fromisoformat(last_sync) > BW_LOGIN_LIFETIME
 
 
 def is_private_ssh_key(path: Path) -> bool:
@@ -107,7 +104,7 @@ def is_private_ssh_key(path: Path) -> bool:
         return key_file.readline().strip() in SSH_PRIVATE_KEY_HEADERS
 
 
-def list_private_ssh_keys() -> t.List[Path]:
+def list_private_ssh_keys() -> list[Path]:
     """Return the private keys in ~/.ssh."""
     return sorted(
         path
@@ -116,7 +113,7 @@ def list_private_ssh_keys() -> t.List[Path]:
     )
 
 
-def read_default_ssh_key(config: str) -> t.Optional[Path]:
+def read_default_ssh_key(config: str) -> Path | None:
     """Return the key of the 'Host *' section, which is always written first."""
     for line in config.splitlines():
         if line.strip().startswith("IdentityFile "):
@@ -125,7 +122,7 @@ def read_default_ssh_key(config: str) -> t.Optional[Path]:
     return None
 
 
-def select_default_ssh_key(current_key: t.Optional[Path]) -> Path:
+def select_default_ssh_key(current_key: Path | None) -> Path:
     """Prompt user to choose a default private key for the global SSH config section."""
     candidates = list_private_ssh_keys()
     if not candidates:
@@ -168,7 +165,7 @@ def render_default_section(default_key_path: Path) -> str:
     )
 
 
-def render_host(item: t.Dict[str, t.Any]) -> t.Optional[str]:
+def render_host(item: dict[str, t.Any]) -> str | None:
     """Render a Bitwarden item as an SSH config section, or None if it can't be."""
     # Bitwarden leaves out the value of empty fields.
     options = {
@@ -196,7 +193,7 @@ def render_host(item: t.Dict[str, t.Any]) -> t.Optional[str]:
     return "\n".join(lines)
 
 
-def split_into_hosts(config: str) -> t.Dict[str, str]:
+def split_into_hosts(config: str) -> dict[str, str]:
     """Map each Host in a config written by this script to its section."""
     sections = [section for section in config.strip().split("\n\n") if section]
     return {
@@ -204,7 +201,7 @@ def split_into_hosts(config: str) -> t.Dict[str, str]:
     }
 
 
-def describe_changes(current_config: str, new_config: str) -> t.List[str]:
+def describe_changes(current_config: str, new_config: str) -> list[str]:
     """Summarise which hosts would be added, removed or changed."""
     current_hosts = split_into_hosts(current_config)
     new_hosts = split_into_hosts(new_config)

@@ -68,10 +68,7 @@
         programs.zed-editor = {
           enable = true;
           package = null; # Installed as a Homebrew cask
-          # Zed's bundled Claude lacks the Home Manager plugin, and Zed doesn't expand ~ in this path.
-          userSettings = lib.recursiveUpdate (builtins.fromJSON (builtins.readFile ../zed/settings.json)) {
-            agent_servers.claude-acp.env.CLAUDE_CODE_EXECUTABLE = "${config.home.profileDirectory}/bin/claude";
-          };
+          userSettings = builtins.fromJSON (builtins.readFile ../zed/settings.json);
         };
       };
   };

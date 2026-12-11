@@ -18,7 +18,6 @@
     unstablePkgs.devenv # Fast, Declarative, Reproducible, and Composable Developer Environments
     pkgs.dig # DNS lookup utility
     pkgs.docker-compose # Docker CLI plugin to define and run multi-container applications with Docker
-    pkgs.ext4fuse # FUSE driver for ext2, 3, and 4
     pkgs.eza # Modern, maintained replacement for ls
     pkgs.fasttext # Library for text classification and representation learning
     pkgs.fdupes # Identifies duplicate files residing within specified directories
@@ -134,5 +133,10 @@
     # Disable generation of .pyc files
     # https://docs.python-guide.org/writing/gotchas/#disabling-bytecode-pyc-files
     PYTHONDONTWRITEBYTECODE = "1";
+
+    # Zed's bundled Claude lacks the Home Manager plugin. Not in Zed's settings, as remote machines get those too.
+    CLAUDE_CODE_EXECUTABLE = "${
+      config.home-manager.users.${config.user.name}.home.profileDirectory
+    }/bin/claude";
   };
 }
