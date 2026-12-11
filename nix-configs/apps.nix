@@ -134,5 +134,10 @@
     # Disable generation of .pyc files
     # https://docs.python-guide.org/writing/gotchas/#disabling-bytecode-pyc-files
     PYTHONDONTWRITEBYTECODE = "1";
+
+    # Zed's bundled Claude lacks the Home Manager plugin. Not in Zed's settings, as remote machines get those too.
+    CLAUDE_CODE_EXECUTABLE = "${
+      config.home-manager.users.${config.user.name}.home.profileDirectory
+    }/bin/claude";
   };
 }
